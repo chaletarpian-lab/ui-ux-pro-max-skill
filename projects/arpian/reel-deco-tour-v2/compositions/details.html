@@ -1,0 +1,96 @@
+<template>
+  <style>
+    
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+    @font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+    
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .inner { position: absolute; inset: -7%; }
+      .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
+      /* --- scènes "stack" : gros titre + bandeaux pleine largeur --- */
+      .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
+      .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
+        letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; }
+      .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
+      .stack .bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; }
+      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+      .stack .band .bimg { position: absolute; inset: -6% 0; }
+      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
+      .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
+      .g-cream .kicker { color: var(--saffron-deep); }
+
+    
+  </style>
+  <div id="root" data-composition-id="details" data-width="1080" data-height="1920">
+    
+    <div id="d1" class="shot clip" data-start="0" data-duration="1.5" data-track-index="0" style="z-index:1;">
+      <div class="inner" id="d1-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 55%;" /></div>
+    </div>
+    <div id="d2" class="shot clip" data-start="1.5" data-duration="1" data-track-index="0" style="z-index:2;">
+      <div class="inner" id="d2-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
+    </div>
+    <div id="d3" class="shot clip" data-start="2.5" data-duration="1" data-track-index="0" style="z-index:3;">
+      <div class="inner" id="d3-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_cerf-bronze-detail.jpg" alt="" style="object-position:50% 45%;" /></div>
+    </div>
+    <div id="d4" class="shot clip" data-start="3.5" data-duration="1" data-track-index="0" style="z-index:4;">
+      <div class="inner" id="d4-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_lampe-noire-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
+    </div>
+    <div id="d5" class="shot clip" data-start="4.5" data-duration="1" data-track-index="0" style="z-index:5;">
+      <div class="inner" id="d5-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div>
+    </div>
+    <div id="d6" class="shot clip" data-start="5.5" data-duration="1" data-track-index="0" style="z-index:6;">
+      <div class="inner" id="d6-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_photos-coqs.jpg" alt="" style="object-position:50% 40%;" /></div>
+    </div>
+    
+    <div class="veil" id="details-veil"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#d1-inner", { xPercent: 20, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0);
+      tl.fromTo("#d1-inner", { scale: 1.1 }, { scale: 1.03, duration: 1.5, ease: "none" }, 0);
+      tl.fromTo("#d2-inner", { scale: 1.17 }, { scale: 1.045, duration: 1, ease: "expo.out" }, 1.5);
+      tl.fromTo("#d3-inner", { scale: 1.2 }, { scale: 1.06, duration: 1, ease: "expo.out" }, 2.5);
+      tl.fromTo("#d4-inner", { scale: 1.17 }, { scale: 1.045, duration: 1, ease: "expo.out" }, 3.5);
+      tl.fromTo("#d5-inner", { scale: 1.17 }, { scale: 1.045, duration: 1, ease: "expo.out" }, 4.5);
+      tl.fromTo("#d6-inner", { yPercent: 3.2, scale: 1.07 }, { yPercent: -3.2, scale: 1.07, duration: 1, ease: "none" }, 5.5);
+      tl.fromTo("#details-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 6.4);
+      
+      window.__timelines["details"] = tl;
+    })();
+  </script>
+</template>

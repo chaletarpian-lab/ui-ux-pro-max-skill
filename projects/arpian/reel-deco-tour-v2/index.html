@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #bg { position: absolute; inset: 0; background: var(--navy); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.0" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0" data-duration="3.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="vivre" data-composition-id="vivre" data-composition-src="compositions/vivre.html"
+        data-start="3.5" data-duration="8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="cuisine" data-composition-id="cuisine" data-composition-src="compositions/cuisine.html"
+        data-start="11.5" data-duration="8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="chambres" data-composition-id="chambres" data-composition-src="compositions/chambres.html"
+        data-start="19.5" data-duration="8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="details" data-composition-id="details" data-composition-src="compositions/details.html"
+        data-start="27.5" data-duration="6.5" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="apresski" data-composition-id="apresski" data-composition-src="compositions/apresski.html"
+        data-start="34.0" data-duration="6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="40.0" data-duration="6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <audio id="music" src="assets/audio/warm-winter.mp3" data-start="0" data-duration="46.0"
+        data-media-start="130.835" data-volume="1" data-fade-in="0.05" data-fade-out="1.8" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

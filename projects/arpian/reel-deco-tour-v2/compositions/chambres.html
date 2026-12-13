@@ -1,0 +1,111 @@
+<template>
+  <style>
+    
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+    @font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+    
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .inner { position: absolute; inset: -7%; }
+      .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
+      /* --- scènes "stack" : gros titre + bandeaux pleine largeur --- */
+      .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
+      .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
+        letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; }
+      .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
+      .stack .bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; }
+      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+      .stack .band .bimg { position: absolute; inset: -6% 0; }
+      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
+      .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
+      .g-cream .kicker { color: var(--saffron-deep); }
+
+    
+  </style>
+  <div id="root" data-composition-id="chambres" data-width="1080" data-height="1920">
+    
+    <div id="ch1" class="shot clip" data-start="0" data-duration="2" data-track-index="0" style="z-index:1;">
+      <div class="inner" id="ch1-inner" style="transform-origin:50% 50%;"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="object-position:50% 55%;" /></div>
+    </div>
+    <div id="ch2" class="shot stack clip g-navy" data-start="2" data-duration="3" data-track-index="0" style="z-index:2;">
+      <div class="head" id="ch2-head">
+        <div class="kicker" id="ch2-kicker">De la suite au dortoir</div>
+        <div class="word" id="ch2-word">Les <em>10</em> chambres.</div>
+        <div class="rule" id="ch2-rule"></div>
+      </div>
+      <div class="bands">
+        <div class="band" id="ch2-b0" style="top:600px;height:376px;">
+          <div class="bimg" id="ch2-b0-img"><img src="assets/photos/chambres_chambre-01-suite.jpg" alt="" style="object-position:50% 45%;" /></div>
+        </div>
+        <div class="band" id="ch2-b1" style="top:986px;height:376px;">
+          <div class="bimg" id="ch2-b1-img"><img src="assets/photos/chambres_chambre-07-queen-balcon.jpg" alt="" style="object-position:50% 55%;" /></div>
+        </div>
+        <div class="band" id="ch2-b2" style="top:1372px;height:376px;">
+          <div class="bimg" id="ch2-b2-img"><img src="assets/photos/photos-extra_chambre-kid-jaune.jpg" alt="" style="object-position:50% 55%;" /></div>
+        </div>
+      </div>
+    </div>
+    <div id="ch3" class="shot clip" data-start="5" data-duration="1.5" data-track-index="0" style="z-index:3;">
+      <div class="inner" id="ch3-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-sdb_sdb-grande.jpg" alt="" style="object-position:50% 50%;" /></div>
+    </div>
+    <div id="ch4" class="shot clip" data-start="6.5" data-duration="1.5" data-track-index="0" style="z-index:4;">
+      <div class="inner" id="ch4-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-extra_couloir-tricycle.jpg" alt="" style="object-position:50% 55%;" /></div>
+    </div>
+    
+    <div class="veil" id="chambres-veil"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ch1-inner", { xPercent: 20, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0);
+      tl.fromTo("#ch1-inner", { scale: 1.1 }, { scale: 1.03, duration: 2, ease: "none" }, 0);
+      tl.fromTo("#ch2-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 2.05);
+      tl.fromTo("#ch2-word", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 2.14);
+      tl.fromTo("#ch2-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 2.3);
+      tl.fromTo("#ch2-b0", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.1);
+      tl.fromTo("#ch2-b0-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 2);
+      tl.fromTo("#ch2-b1", { xPercent: 9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.24);
+      tl.fromTo("#ch2-b1-img", { xPercent: 2.4, scale: 1.06 }, { xPercent: -2.4, scale: 1.06, duration: 3, ease: "none" }, 2);
+      tl.fromTo("#ch2-b2", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 2.38);
+      tl.fromTo("#ch2-b2-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 2);
+      tl.fromTo("#ch3-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.5, ease: "expo.out" }, 5);
+      tl.fromTo("#ch4-inner", { yPercent: 3.2, scale: 1.07 }, { yPercent: -3.2, scale: 1.07, duration: 1.5, ease: "none" }, 6.5);
+      tl.fromTo("#chambres-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 7.9);
+      
+      window.__timelines["chambres"] = tl;
+    })();
+  </script>
+</template>
