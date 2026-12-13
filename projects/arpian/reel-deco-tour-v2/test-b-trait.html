@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
+      .inner { position: absolute; inset: -7%; }
+      .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 70; }
+      .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 72; }
+      .kicker { font-family: Inter, sans-serif; font-weight: 600; text-transform: uppercase; }
+      .serif { font-family: "DM Serif Display", serif; font-weight: 400; }
+      .lnw { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .ln { will-change: transform; }
+
+
+      .plan { position: absolute; inset: 0; }
+      .segw { position: absolute; overflow: hidden; transform-origin: left center; }
+      .segb { position: absolute; inset: 0; will-change: transform; }
+      .cote { position: absolute; font-family: Inter, sans-serif; font-weight: 600; font-size: 27px;
+        letter-spacing: 0.24em; color: var(--sand); text-transform: uppercase; white-space: nowrap; }
+      .cote .val { color: var(--saffron); }
+      .cwipe { position: absolute; inset: 0; background: var(--navy); transform-origin: right center; }
+      .cotewrap { position: absolute; }
+      .blogo { position: absolute; top: 330px; left: 0; right: 0; text-align: center; }
+      .blogo img { height: 120px; opacity: 0.96; }
+      .btitle { position: absolute; top: 500px; left: 90px; right: 90px; text-align: center;
+        font-size: 56px; color: var(--cream); line-height: 1.2; }
+      .btitle em { font-style: italic; color: var(--saffron); }
+      .doors { position: absolute; inset: 0; z-index: 30; }
+      .door-l, .door-r { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--navy); overflow: hidden; }
+      .door-l { left: 0; border-right: 2px solid var(--saffron); }
+      .door-r { right: 0; border-left: 2px solid var(--saffron); }
+      .dname { position: absolute; top: 880px; font-family: "DM Serif Display", serif; font-size: 96px;
+        color: var(--cream); white-space: nowrap; }
+      .door-l .dname { right: 0; padding-right: 28px; }
+      .door-r .dname { left: 0; padding-left: 28px; }
+      .dkick { position: absolute; top: 820px; left: 0; right: 0; text-align: center; z-index: 31;
+        font-size: 26px; letter-spacing: 0.3em; color: var(--saffron); }
+      .pivot-scene { position: absolute; inset: 0; perspective: 1600px; z-index: 30; }
+      .pdoor { position: absolute; inset: 0; background: var(--navy); transform-origin: left center;
+        display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--saffron); }
+      .pdoor .pd-in { text-align: center; }
+      .pdoor .pd-k { font-size: 26px; letter-spacing: 0.3em; color: var(--saffron); margin-bottom: 26px; }
+      .pdoor .pd-t { font-family: "DM Serif Display", serif; font-size: 96px; color: var(--cream); }
+      .circw { position: absolute; left: 50%; top: 52%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+        border-radius: 50%; overflow: hidden; z-index: 20; will-change: transform;
+        background: var(--navy); }
+      .circw .cph { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px;
+        margin: -960px 0 0 -540px; will-change: transform; }
+      .circw .cph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+      .bcap { position: absolute; bottom: 430px; left: 0; right: 0; text-align: center; z-index: 25;
+        font-size: 30px; letter-spacing: 0.28em; color: var(--cream); }
+      .bcap .deg { color: var(--saffron); }
+      .boutro { position: absolute; inset: 0; background: var(--navy); z-index: 40; }
+      .bo-in { position: absolute; left: 90px; right: 90px; top: 0; height: 1500px; display: flex;
+        flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .bo-logo { height: 110px; opacity: 0.96; margin-bottom: 46px; }
+      .bo-t { font-size: 72px; color: var(--cream); line-height: 1.18; }
+      .bo-t em { font-style: italic; color: var(--saffron); }
+      .bo-cta { margin-top: 48px; display: inline-block; background: var(--saffron); color: var(--navy);
+        font-family: Inter, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.2em;
+        text-transform: uppercase; padding: 26px 50px; border-radius: 999px; }
+      .bo-url { margin-top: 32px; font-family: Inter, sans-serif; font-weight: 600; font-size: 25px;
+        letter-spacing: 0.26em; color: var(--sand); opacity: 0.85; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="test-b-trait" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+
+    <div id="b0" class="shot clip" data-start="0" data-duration="5.6" data-track-index="0" style="z-index:1;background:var(--navy);">
+      <div class="blogo" id="b0-logo"><img src="assets/brand/arpian-logo-blanc.png" alt="Arpian" /></div>
+      <div class="btitle serif" id="b0-t">Le chalet, <em>en coupe.</em></div>
+      <div class="plan"><div class="segw" id="rfL" style="left:540px;top:427.5px;width:530.8px;height:5px;transform:rotate(137.29deg);"><div class="segb" id="rfL-b" style="background:var(--saffron);"></div></div><div class="segw" id="rfR" style="left:540px;top:427.5px;width:530.8px;height:5px;transform:rotate(42.71deg);"><div class="segb" id="rfR-b" style="background:var(--saffron);"></div></div><div class="segw" id="wL" style="left:190px;top:752.5px;width:745.0px;height:5px;transform:rotate(90.00deg);"><div class="segb" id="wL-b" style="background:var(--saffron);"></div></div><div class="segw" id="wR" style="left:890px;top:752.5px;width:745.0px;height:5px;transform:rotate(90.00deg);"><div class="segb" id="wR-b" style="background:var(--saffron);"></div></div><div class="segw" id="fl1" style="left:190px;top:1007.5px;width:700.0px;height:5px;transform:rotate(0.00deg);"><div class="segb" id="fl1-b" style="background:var(--saffron);"></div></div><div class="segw" id="fl2" style="left:190px;top:1257.5px;width:700.0px;height:5px;transform:rotate(0.00deg);"><div class="segb" id="fl2-b" style="background:var(--saffron);"></div></div><div class="segw" id="gnd" style="left:120px;top:1497.5px;width:840.0px;height:5px;transform:rotate(0.00deg);"><div class="segb" id="gnd-b" style="background:var(--saffron);"></div></div><div class="cotewrap" style="left:250px;top:1062px;"><div class="cote" style="position:relative;"><span class="val">10</span>&nbsp;chambres</div><div class="cwipe" id="c1-w"></div></div><div class="cotewrap" style="left:250px;top:1312px;"><div class="cote" style="position:relative;"><span class="val">3</span>&nbsp;niveaux</div><div class="cwipe" id="c2-w"></div></div><div class="cotewrap" style="left:250px;top:1552px;"><div class="cote" style="position:relative;">alt.&nbsp;<span class="val">1&nbsp;400&nbsp;m</span></div><div class="cwipe" id="c3-w"></div></div></div>
+    </div>
+    <div id="b1" class="shot clip" data-start="5.0" data-duration="2.7" data-track-index="0" style="z-index:3;">
+      <div class="mwrap"><div class="inner" id="b1-in"><img src="assets/photos/espaces-de-vie_salon.jpg" alt="" style="object-position:50% 55%;" /></div></div>
+      <div class="dkick kicker" id="b1-k" style="opacity:0;">Niveau 1</div>
+      <div class="doors" id="b1-doors">
+        <div class="door-l" id="b1-dl"><div class="dname">Le&nbsp;Sa</div></div>
+        <div class="door-r" id="b1-dr"><div class="dname">lon</div></div>
+      </div>
+    </div>
+    <div id="b2" class="shot clip" data-start="7.7" data-duration="2.6" data-track-index="0" style="z-index:4;">
+      <div class="mwrap"><div class="inner" id="b2-in"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="object-position:50% 55%;" /></div></div>
+      <div class="pivot-scene"><div class="pdoor" id="b2-door">
+        <div class="pd-in"><div class="pd-k kicker">Niveau 2</div><div class="pd-t">Chambre 05</div></div>
+      </div></div>
+    </div>
+    <div id="b3" class="shot clip" data-start="10.3" data-duration="2.4" data-track-index="0" style="z-index:5;background:var(--navy);">
+      <div class="circw" id="b3-c"><div class="cph" id="b3-ph"><img src="assets/photos/bien-etre_bain-nordique-feu.jpg" alt="" /></div></div>
+      <div class="bcap kicker" id="b3-cap">Le bain nordique &middot; <span class="deg">38&deg;</span></div>
+    </div>
+    <div id="b4" class="boutro shot clip" data-start="12.7" data-duration="2.3" data-track-index="0" style="z-index:6;">
+      <div class="bo-in">
+        <img class="bo-logo" id="b4-logo" src="assets/brand/arpian-logo-blanc.png" alt="Arpian" />
+        <div class="bo-t serif"><div class="lnw"><div class="ln" id="b4-l0">Une tribu. Un chalet.</div></div>
+          <div class="lnw"><div class="ln" id="b4-l1"><em>Arpian.</em></div></div></div>
+        <div class="bo-cta" id="b4-cta">Visiter le chalet</div>
+        <div class="bo-url" id="b4-url">ARPIAN&#8209;VALMOREL.COM &middot; @CHALETARPIAN</div>
+      </div>
+    </div>
+    <div class="veil" id="veil"></div>
+    
+      <audio id="music" src="assets/audio/warm-winter.mp3" data-start="0" data-duration="15"
+        data-media-start="130.835" data-volume="1" data-fade-in="0.05" data-fade-out="1.2" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b0-logo", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#b0-t", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo("#rfL-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 0.90);
+      tl.fromTo("#rfR-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 1.15);
+      tl.fromTo("#wL-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 1.40);
+      tl.fromTo("#wR-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 1.65);
+      tl.fromTo("#fl1-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 1.90);
+      tl.fromTo("#fl2-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 2.15);
+      tl.fromTo("#gnd-b", { xPercent: -101 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 2.40);
+      tl.to("#c1-w", { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, 2.90);
+      tl.to("#c2-w", { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, 3.20);
+      tl.to("#c3-w", { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, 3.50);
+      tl.to("#b0", { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 5.05);
+      tl.fromTo("#b1-in", { xPercent: -5, scale: 1.3 }, { xPercent: 5, scale: 1.3, duration: 2.7, ease: "sine.inOut" }, 5.0);
+      tl.to("#b1-dl", { xPercent: -100, duration: 0.8, ease: "expo.inOut" }, 5.55);
+      tl.to("#b1-dr", { xPercent: 100, duration: 0.8, ease: "expo.inOut" }, 5.55);
+      tl.fromTo("#b1-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 6.5);
+      tl.fromTo("#b2-in", { yPercent: 4, scale: 1.28 }, { yPercent: -4, scale: 1.28, duration: 2.6, ease: "sine.inOut" }, 7.7);
+      tl.to("#b2-door", { rotationY: -82, duration: 0.95, ease: "power3.inOut" }, 8.15);
+      tl.to("#b2-door", { opacity: 0, duration: 0.25 }, 9.0);
+      const bProx = { s: 1 };
+      tl.to(bProx, { s: 70, duration: 1.1, ease: "power3.inOut", onUpdate: () => { gsap.set("#b3-c", { scale: bProx.s }); gsap.set("#b3-ph", { scale: 1.12 / bProx.s }); } }, 10.45);
+      tl.fromTo("#b3-ph", { xPercent: 1.6 }, { xPercent: -1.6, duration: 2.4, ease: "sine.inOut" }, 10.3);
+      tl.fromTo("#b3-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.45);
+      tl.fromTo("#b4", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 12.7);
+      tl.fromTo("#b4-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.96, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 12.95);
+      tl.fromTo("#b4-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 13.1);
+      tl.fromTo("#b4-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 13.25);
+      tl.fromTo("#b4-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 13.6);
+      tl.fromTo("#b4-url", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.55, ease: "power3.out" }, 13.85);
+      window.__timelines["test-b-trait"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

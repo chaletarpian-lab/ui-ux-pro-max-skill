@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
+      .inner { position: absolute; inset: -7%; }
+      .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 70; }
+      .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 72; }
+      .kicker { font-family: Inter, sans-serif; font-weight: 600; text-transform: uppercase; }
+      .serif { font-family: "DM Serif Display", serif; font-weight: 400; }
+      .lnw { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .ln { will-change: transform; }
+
+
+      .cbg { background: var(--cream-deep); }
+      .numwrap { position: absolute; inset: 0; }
+      .numwrap svg { position: absolute; left: 0; top: 0; }
+      .sub { position: absolute; top: 1210px; left: 0; right: 0; text-align: center; }
+      .sub .in { display: inline-block; position: relative; font-family: "DM Serif Display", serif;
+        font-size: 110px; color: var(--navy); font-style: italic; }
+      .sub .wipe { position: absolute; inset: -6px -12px; background: var(--cream-deep); transform-origin: right center; }
+      .ck { position: absolute; top: 420px; left: 0; right: 0; text-align: center; font-size: 27px;
+        letter-spacing: 0.32em; color: var(--saffron-deep); }
+      .strip { position: absolute; left: 0; right: 0; overflow: hidden; will-change: transform; }
+      .strip img { position: absolute; left: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 55%; }
+      .capline { position: absolute; bottom: 330px; left: 0; right: 0; text-align: center; z-index: 12;
+        font-size: 29px; letter-spacing: 0.26em; color: var(--cream); }
+      .capline b { color: var(--saffron); font-weight: 600; }
+      .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; will-change: transform; }
+      .half .hin { position: absolute; left: 0; right: 0; height: 1920px; }
+      .half .hin img { width: 100%; height: 100%; object-fit: cover; }
+      .half .deg { position: absolute; left: 0; right: 0; text-align: center; z-index: 5;
+        font-family: "DM Serif Display", serif; font-size: 120px; color: #fff;
+        text-shadow: 0 4px 30px rgba(0,0,0,0.45); }
+      .half .degk { position: absolute; left: 0; right: 0; text-align: center; z-index: 5;
+        font-family: Inter, sans-serif; font-weight: 600; font-size: 27px; letter-spacing: 0.3em;
+        text-transform: uppercase; color: rgba(255,255,255,0.92); }
+      .tirage { position: absolute; left: 50%; top: 50%; width: 660px; background: #fff;
+        padding: 18px 18px 86px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); will-change: transform; }
+      .tirage .ph { height: 760px; overflow: hidden; }
+      .tirage .ph img { width: 100%; height: 100%; object-fit: cover; }
+      .tirage .lab { position: absolute; left: 20px; bottom: 22px; font-family: Inter, sans-serif;
+        font-weight: 600; font-size: 24px; letter-spacing: 0.18em; color: var(--stone); text-transform: uppercase; }
+      .count47 { position: absolute; top: 300px; left: 0; right: 0; text-align: center; z-index: 20; }
+      .count47 .big { font-family: "DM Serif Display", serif; font-size: 150px; color: var(--navy); }
+      .count47 .big em { font-style: italic; color: var(--saffron-deep); }
+      .count47 .k { font-size: 27px; letter-spacing: 0.3em; color: var(--stone); margin-top: 6px; }
+      .ou48 { position: absolute; bottom: 330px; left: 0; right: 0; text-align: center; z-index: 20; }
+      .ou48 .in { display: inline-block; position: relative; font-family: "DM Serif Display", serif;
+        font-style: italic; font-size: 72px; color: var(--navy); }
+      .ou48 .wipe { position: absolute; inset: -6px -12px; background: var(--cream-deep); transform-origin: right center; }
+      .coutro { position: absolute; inset: 0; background: var(--navy); }
+      .co-in { position: absolute; left: 90px; right: 90px; top: 0; height: 1500px; display: flex;
+        flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .co-line { font-family: Inter, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--sand); margin: 14px 0; }
+      .co-line b { color: var(--saffron); font-weight: 600; }
+      .co-logo { height: 100px; opacity: 0.96; margin: 52px 0 36px; }
+      .co-t { font-family: "DM Serif Display", serif; font-size: 66px; color: var(--cream); }
+      .co-t em { font-style: italic; color: var(--saffron); }
+      .co-cta { margin-top: 44px; display: inline-block; background: var(--saffron); color: var(--navy);
+        font-family: Inter, sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 0.2em;
+        text-transform: uppercase; padding: 24px 48px; border-radius: 999px; }
+      .co-url { margin-top: 30px; font-family: Inter, sans-serif; font-weight: 600; font-size: 24px;
+        letter-spacing: 0.26em; color: var(--sand); opacity: 0.85; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="test-c-inventaire" data-start="0" data-duration="13" data-width="1080" data-height="1920">
+
+    <div id="c1" class="shot cbg clip" data-start="0" data-duration="3.6" data-track-index="0" style="z-index:1;">
+      <div class="ck kicker" id="c1-k">L'inventaire de la tribu</div>
+      <div class="numwrap">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs><clipPath id="clip10"><text x="540" y="1060" text-anchor="middle"
+            font-family="DM Serif Display" font-size="900" font-weight="400">10</text></clipPath></defs>
+          <image id="c1-img" href="assets/photos/chambres_chambre-01-suite.jpg" x="-200" y="-100"
+            width="1500" height="2200" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip10)" />
+          <text x="540" y="1060" text-anchor="middle" font-family="DM Serif Display" font-size="900"
+            fill="none" stroke="#BD9F66" stroke-width="2" opacity="0.6">10</text>
+        </svg>
+      </div>
+      <div class="sub" id="c1-sub"><span class="in">chambres.<span class="wipe" id="c1-w"></span></span></div>
+    </div>
+    <div id="c2" class="shot clip" data-start="3.6" data-duration="2.2" data-track-index="0" style="z-index:2;background:var(--navy);">
+      <div class="mwrap"><div class="inner" id="c2-in"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="object-position:50% 55%;" /></div></div>
+      <div class="strip" id="st0" style="top:0px;height:640px;"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="top:0px;" /></div><div class="strip" id="st1" style="top:640px;height:640px;"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="top:-640px;" /></div><div class="strip" id="st2" style="top:1280px;height:640px;"><img src="assets/photos/chambres_chambre-05-queen-baignoire.jpg" alt="" style="top:-1280px;" /></div>
+      <div class="capline kicker" id="c2-cap"><b>10</b> chambres &middot; <b>10</b> salles de bain</div>
+    </div>
+    <div id="c3" class="shot clip" data-start="5.8" data-duration="2.3" data-track-index="0" style="z-index:3;background:var(--navy);">
+      <div class="half" id="c3-top" style="top:0;">
+        <div class="hin" style="top:0;"><img src="assets/photos/bien-etre_sauna-hiver-feu.jpg" alt="" style="object-position:50% 30%;" /></div>
+        <div class="degk" style="bottom:190px;">dehors</div>
+        <div class="deg" style="bottom:240px;">2&deg;C</div>
+      </div>
+      <div class="half" id="c3-bot" style="bottom:0;">
+        <div class="hin" style="bottom:0;"><img src="assets/photos/bien-etre_bain-nordique-feu.jpg" alt="" style="object-position:50% 65%;" /></div>
+        <div class="degk" style="top:190px;">dedans</div>
+        <div class="deg" style="top:240px;">38&deg;C</div>
+      </div>
+    </div>
+    <div id="c4" class="shot cbg clip" data-start="8.1" data-duration="2.6" data-track-index="0" style="z-index:4;">
+      <div class="count47"><div class="big" id="c4-big"><em>47</em> objets chin&eacute;s</div></div>
+      <div class="tirage" id="tr0"><div class="ph"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt=""/></div><div class="lab">n&deg; 12 &middot; l'&eacute;chiquier</div></div><div class="tirage" id="tr1"><div class="ph"><img src="assets/photos/photos-ambiance_cerf-bronze-detail.jpg" alt=""/></div><div class="lab">n&deg; 23 &middot; le cerf</div></div><div class="tirage" id="tr2"><div class="ph"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt=""/></div><div class="lab">n&deg; 31 &middot; la porsche</div></div><div class="tirage" id="tr3"><div class="ph"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt=""/></div><div class="lab">n&deg; 44 &middot; les vasques</div></div>
+      <div class="ou48" id="c4-ou"><span class="in">Ou 48.<span class="wipe" id="c4-w"></span></span></div>
+    </div>
+    <div id="c5" class="coutro shot clip" data-start="10.7" data-duration="2.3" data-track-index="0" style="z-index:5;">
+      <div class="co-in">
+        <div class="co-line" id="c5-r0"><b>1</b> table de 14 couverts</div>
+        <div class="co-line" id="c5-r1"><b>1</b> chef &middot; Sam</div>
+        <div class="co-line" id="c5-r2"><b>1</b> tribu</div>
+        <img class="co-logo" id="c5-logo" src="assets/brand/arpian-logo-blanc.png" alt="Arpian" />
+        <div class="co-t" id="c5-t">Une tribu. <em>Un chalet.</em></div>
+        <div class="co-cta" id="c5-cta">R&eacute;servez vos dates</div>
+        <div class="co-url" id="c5-url">ARPIAN&#8209;VALMOREL.COM</div>
+      </div>
+    </div>
+    
+      <audio id="music" src="assets/audio/warm-winter.mp3" data-start="0" data-duration="13"
+        data-media-start="130.835" data-volume="1" data-fade-in="0.05" data-fade-out="1.2" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#c1-k", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out" }, 0.15);
+      tl.fromTo("#c1-img", { x: -70 }, { x: 70, duration: 3.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#c1 .numwrap", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 0.25);
+      tl.to("#c1-w", { scaleX: 0, duration: 0.65, ease: "power3.inOut" }, 1.1);
+      tl.fromTo("#c2-in", { xPercent: 0, scale: 1 }, { xPercent: -3, scale: 1.14, duration: 2.2, ease: "sine.out" }, 3.6);
+      tl.to("#st0", { xPercent: -102, duration: 0.6, ease: "power3.inOut" }, 3.6);
+      tl.to("#st1", { xPercent: 102, duration: 0.6, ease: "power3.inOut" }, 3.68);
+      tl.to("#st2", { xPercent: -102, duration: 0.6, ease: "power3.inOut" }, 3.76);
+      tl.fromTo("#c2-cap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.35);
+      tl.fromTo("#c3-top", { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "power3.inOut" }, 5.8);
+      tl.fromTo("#c3-bot", { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "power3.inOut" }, 5.8);
+      tl.fromTo("#c3-top .hin", { xPercent: 2 }, { xPercent: -2, duration: 2.3, ease: "sine.inOut" }, 5.8);
+      tl.fromTo("#c3-bot .hin", { xPercent: -2 }, { xPercent: 2, duration: 2.3, ease: "sine.inOut" }, 5.8);
+      tl.fromTo("#c4-big", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.2);
+      tl.fromTo("#tr0", { xPercent: -50, yPercent: -46, y: 120, rotation: 2, opacity: 0 }, { xPercent: -50, yPercent: -50, y: 0, rotation: -4, opacity: 1, duration: 0.4, ease: "power3.out" }, 8.15);
+      tl.to("#tr0", { x: -700, y: 300, rotation: -12, duration: 0.5, ease: "power2.in" }, 8.65);
+      tl.fromTo("#tr1", { xPercent: -50, yPercent: -46, y: 120, rotation: 9, opacity: 0 }, { xPercent: -50, yPercent: -50, y: 0, rotation: 3, opacity: 1, duration: 0.4, ease: "power3.out" }, 8.6);
+      tl.to("#tr1", { x: 700, y: 300, rotation: 9, duration: 0.5, ease: "power2.in" }, 9.100000000000001);
+      tl.fromTo("#tr2", { xPercent: -50, yPercent: -46, y: 120, rotation: 3.5, opacity: 0 }, { xPercent: -50, yPercent: -50, y: 0, rotation: -2.5, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.05);
+      tl.to("#tr2", { x: -700, y: 300, rotation: -7.5, duration: 0.5, ease: "power2.in" }, 9.55);
+      tl.fromTo("#tr3", { xPercent: -50, yPercent: -46, y: 120, rotation: 10.5, opacity: 0 }, { xPercent: -50, yPercent: -50, y: 0, rotation: 4.5, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.5);
+      tl.to("#c4-w", { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, 9.75);
+      tl.fromTo("#c5", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 10.7);
+      tl.fromTo("#c5-r0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 10.95);
+      tl.fromTo("#c5-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.1);
+      tl.fromTo("#c5-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.25);
+      tl.fromTo("#c5-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.96, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 11.45);
+      tl.fromTo("#c5-t", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 11.65);
+      tl.fromTo("#c5-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.95);
+      tl.fromTo("#c5-url", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" }, 12.15);
+      window.__timelines["test-c-inventaire"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

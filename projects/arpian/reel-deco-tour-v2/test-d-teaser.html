@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+  
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/fraunces-400i.woff2) format('woff2');
+  
+}
+
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
+      .inner { position: absolute; inset: -7%; }
+      .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 70; }
+      .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; pointer-events: none; z-index: 72; }
+      .kicker { font-family: Inter, sans-serif; font-weight: 600; text-transform: uppercase; }
+      .serif { font-family: "DM Serif Display", serif; font-weight: 400; }
+      .lnw { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .ln { will-change: transform; }
+
+
+      .dbg { background: var(--navy); }
+      .dline { text-align: center; font-family: "DM Serif Display", serif; font-size: 84px;
+        color: var(--cream); line-height: 1.2; }
+      .dline em { font-style: italic; color: var(--saffron); }
+      .dhead { position: absolute; top: 760px; left: 90px; right: 90px; }
+      .sliver { position: absolute; left: 120px; right: 120px; top: 700px; height: 460px; overflow: hidden; }
+      .sliver .sin { position: absolute; left: 0; right: 0; top: -500px; height: 1460px; will-change: transform; }
+      .sliver .sin img { width: 100%; height: 100%; object-fit: cover; }
+      .scap { position: absolute; top: 1240px; left: 120px; right: 120px; display: flex;
+        align-items: center; gap: 24px; }
+      .scap .rule { width: 56px; height: 3px; background: var(--saffron); transform-origin: left center; }
+      .scap .txt { font-family: Inter, sans-serif; font-weight: 600; font-size: 26px;
+        letter-spacing: 0.26em; text-transform: uppercase; color: var(--sand); }
+      .scap .txt b { color: var(--saffron); font-weight: 600; }
+      .snum { position: absolute; top: 560px; right: 120px; font-family: "DM Serif Display", serif;
+        font-style: italic; font-size: 92px; color: var(--saffron); opacity: 0.9; }
+      .dout { position: absolute; inset: 0; }
+      .do-in { position: absolute; left: 90px; right: 90px; top: 0; height: 1520px; display: flex;
+        flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .do-t { font-family: "DM Serif Display", serif; font-size: 76px; color: var(--cream); line-height: 1.2; }
+      .do-t em { font-style: italic; color: var(--saffron); }
+      .do-logo { height: 104px; opacity: 0.96; margin: 56px 0 40px; }
+      .do-cta { display: inline-block; background: var(--saffron); color: var(--navy);
+        font-family: Inter, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.2em;
+        text-transform: uppercase; padding: 26px 52px; border-radius: 999px; }
+      .do-url { margin-top: 34px; font-family: Inter, sans-serif; font-weight: 600; font-size: 25px;
+        letter-spacing: 0.26em; color: var(--sand); opacity: 0.85; }
+    
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="test-d-teaser" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+
+    <div id="d0" class="shot dbg clip" data-start="0" data-duration="2.5" data-track-index="0" style="z-index:1;">
+      <div class="dhead dline">
+        <div class="lnw"><div class="ln" id="d0-l0">Certaines adresses</div></div>
+        <div class="lnw"><div class="ln" id="d0-l1">ne se <em>montrent</em> pas.</div></div>
+      </div>
+    </div>
+    
+    <div id="d1" class="shot dbg clip" data-start="2.5" data-duration="2.0" data-track-index="0" style="z-index:3;">
+      <div class="sliver"><div class="sin" id="d1-in"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      <div class="scap"><div class="rule" id="d1-r"></div><div class="txt" id="d1-t">L'&eacute;chiquier &middot; <b>pi&egrave;ce unique</b></div></div>
+      <div class="snum" id="d1-n">01</div>
+    </div>
+    <div id="d2" class="shot dbg clip" data-start="4.5" data-duration="2.0" data-track-index="0" style="z-index:4;">
+      <div class="sliver"><div class="sin" id="d2-in"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      <div class="scap"><div class="rule" id="d2-r"></div><div class="txt" id="d2-t">La pierre &middot; <b>taill&eacute;e main</b></div></div>
+      <div class="snum" id="d2-n">02</div>
+    </div>
+    <div id="d3" class="shot dbg clip" data-start="6.5" data-duration="2.0" data-track-index="0" style="z-index:5;">
+      <div class="sliver"><div class="sin" id="d3-in"><img src="assets/photos/photos-ambiance_chamois-cheminee.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      <div class="scap"><div class="rule" id="d3-r"></div><div class="txt" id="d3-t">Le chamois &middot; <b>1962</b></div></div>
+      <div class="snum" id="d3-n">03</div>
+    </div>
+    <div id="d4" class="shot dbg clip" data-start="8.5" data-duration="3.5" data-track-index="0" style="z-index:8;">
+      <div class="dout"><div class="do-in">
+        <div class="do-t"><div class="lnw"><div class="ln" id="d4-l0">La suite</div></div>
+          <div class="lnw"><div class="ln" id="d4-l1">se <em>m&eacute;rite.</em></div></div></div>
+        <img class="do-logo" id="d4-logo" src="assets/brand/arpian-logo-blanc.png" alt="Arpian" />
+        <div class="do-cta" id="d4-cta">D&eacute;couvrez les 10 chambres</div>
+        <div class="do-url" id="d4-url">ARPIAN&#8209;VALMOREL.COM &middot; @CHALETARPIAN</div>
+      </div></div>
+    </div>
+    <div class="veil" id="dveil"></div>
+    
+      <audio id="music" src="assets/audio/warm-winter.mp3" data-start="0" data-duration="12"
+        data-media-start="130.835" data-volume="1" data-fade-in="0.05" data-fade-out="1.2" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#d0-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.25);
+      tl.fromTo("#d0-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.45);
+      tl.to("#d0", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 2.1);
+      tl.fromTo("#d1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 2.5);
+      tl.fromTo("#d1-in", { xPercent: 2.6, scale: 1.1 }, { xPercent: -2.6, scale: 1.1, duration: 2.0, ease: "sine.inOut" }, 2.5);
+      tl.fromTo("#d1-r", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 2.8);
+      tl.fromTo("#d1-t", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.9);
+      tl.fromTo("#d1-n", { opacity: 0, y: 14 }, { opacity: 0.9, y: 0, duration: 0.5, ease: "power3.out" }, 3.0);
+      tl.fromTo("#d2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 4.5);
+      tl.fromTo("#d2-in", { yPercent: 6, scale: 1.04 }, { yPercent: -6, scale: 1.04, duration: 2.0, ease: "sine.inOut" }, 4.5);
+      tl.fromTo("#d2-r", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 4.8);
+      tl.fromTo("#d2-t", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 4.9);
+      tl.fromTo("#d2-n", { opacity: 0, y: 14 }, { opacity: 0.9, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
+      tl.fromTo("#d3", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 6.5);
+      tl.fromTo("#d3-in", { xPercent: 2.6, scale: 1.1 }, { xPercent: -2.6, scale: 1.1, duration: 2.0, ease: "sine.inOut" }, 6.5);
+      tl.fromTo("#d3-r", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 6.8);
+      tl.fromTo("#d3-t", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 6.9);
+      tl.fromTo("#d3-n", { opacity: 0, y: 14 }, { opacity: 0.9, y: 0, duration: 0.5, ease: "power3.out" }, 7.0);
+      tl.fromTo("#d4", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 8.5);
+      tl.fromTo("#d4-l0", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 8.75);
+      tl.fromTo("#d4-l1", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 8.9);
+      tl.fromTo("#d4-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.96, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 9.3);
+      tl.fromTo("#d4-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 9.65);
+      tl.fromTo("#d4-url", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.55, ease: "power3.out" }, 9.9);
+      window.__timelines["test-d-teaser"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
