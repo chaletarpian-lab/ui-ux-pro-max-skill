@@ -68,16 +68,19 @@
     </div>
     <div id="c4" class="shot stack clip g-cream" data-start="5" data-duration="3" data-track-index="0" style="z-index:4;">
       <div class="head" id="c4-head">
-        <div class="kicker" id="c4-kicker">Le chef vient &agrave; vous</div>
-        <div class="word" id="c4-word">Table <em>d'h&ocirc;tes.</em></div>
+        <div class="kicker" id="c4-kicker">Chef Sam vient &agrave; vous</div>
+        <div class="word" id="c4-word">Votre chef <em>priv&eacute;.</em></div>
         <div class="rule" id="c4-rule"></div>
       </div>
       <div class="bands">
-        <div class="band" id="c4-b0" style="top:640px;height:500px;">
-          <div class="bimg" id="c4-b0-img"><img src="assets/photos/gallery_gal-table.jpg" alt="" style="object-position:50% 55%;" /></div>
+        <div class="band" id="c4-b0" style="top:600px;height:376px;">
+          <div class="bimg" id="c4-b0-img"><img src="assets/photos/chefsam_portrait-bandeau.jpg" alt="" style="object-position:50% 50%;" /></div>
         </div>
-        <div class="band" id="c4-b1" style="top:1152px;height:500px;">
-          <div class="bimg" id="c4-b1-img"><img src="assets/photos/espaces-de-vie_salle-a-manger.jpg" alt="" style="object-position:50% 55%;" /></div>
+        <div class="band" id="c4-b1" style="top:986px;height:376px;">
+          <div class="bimg" id="c4-b1-img"><img src="assets/photos/chefsam_dressage.jpg" alt="" style="object-position:50% 45%;" /></div>
+        </div>
+        <div class="band" id="c4-b2" style="top:1372px;height:376px;">
+          <div class="bimg" id="c4-b2-img"><img src="assets/photos/chefsam_tartes.jpg" alt="" style="object-position:50% 50%;" /></div>
         </div>
       </div>
     </div>
@@ -98,6 +101,8 @@
       tl.fromTo("#c4-b0-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
       tl.fromTo("#c4-b1", { xPercent: 9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 5.239999999999999);
       tl.fromTo("#c4-b1-img", { xPercent: 2.4, scale: 1.06 }, { xPercent: -2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
+      tl.fromTo("#c4-b2", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 5.38);
+      tl.fromTo("#c4-b2-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
       tl.fromTo("#cuisine-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 7.9);
       
       window.__timelines["cuisine"] = tl;
