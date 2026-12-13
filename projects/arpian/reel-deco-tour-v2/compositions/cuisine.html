@@ -34,21 +34,30 @@
 
     
       #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
-      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
       .inner { position: absolute; inset: -7%; }
       .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
+        background: var(--saffron); z-index: 40; opacity: 0; }
       .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
-      /* --- scènes "stack" : gros titre + bandeaux pleine largeur --- */
+      /* --- scènes "stack" : titre motion design + bandeaux pleine largeur --- */
       .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
       .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
         letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
-      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.06; }
       .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .stack .ln { will-change: transform; }
       .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
-      .stack .bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; }
-      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; }
-      .stack .band .bimg { position: absolute; inset: -6% 0; }
-      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .stack .bands { position: absolute; inset: 0; z-index: 5; }
+      .stack .band { position: absolute; left: 0; right: 0; }
+      .bmask { position: absolute; inset: 0; overflow: hidden; }
+      .bimg { position: absolute; inset: -6% 0; }
+      .bimg img { width: 100%; height: 100%; object-fit: cover; }
+      .bimg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vband { position: absolute; left: 0; right: 0; }
       .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
       .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
       .g-cream .kicker { color: var(--saffron-deep); }
@@ -57,53 +66,59 @@
   </style>
   <div id="root" data-composition-id="cuisine" data-width="1080" data-height="1920">
     
-    <div id="c1" class="shot clip" data-start="0" data-duration="2" data-track-index="0" style="z-index:1;">
-      <div class="inner" id="c1-inner" style="transform-origin:50% 50%;"><img src="assets/photos/gallery_gal-cuisine.jpg" alt="" style="object-position:50% 60%;" /></div>
+    <div id="c1" class="shot clip" data-start="0" data-duration="3.4" data-track-index="0" style="z-index:1;">
+      <div class="mwrap" id="c1-m">
+        <div class="inner" id="c1-inner" style="transform-origin:50% 50%;"><img src="assets/photos/gallery_gal-cuisine.jpg" alt="" style="object-position:50% 60%;" /></div>
+      </div>
+      
     </div>
-    <div id="c2" class="shot clip" data-start="2" data-duration="1.5" data-track-index="0" style="z-index:2;">
-      <div class="inner" id="c2-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-extra2_cuisine-evier-pierre.jpg" alt="" style="object-position:50% 55%;" /></div>
+    <div id="c2" class="shot clip" data-start="2.5" data-duration="2.5" data-track-index="0" style="z-index:2;">
+      <div class="mwrap" id="c2-m">
+        <div class="inner" id="c2-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-extra2_cuisine-evier-pierre.jpg" alt="" style="object-position:50% 55%;" /></div>
+      </div>
+      
     </div>
-    <div id="c3" class="shot clip" data-start="3.5" data-duration="1.5" data-track-index="0" style="z-index:3;">
-      <div class="inner" id="c3-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_moulins-cafe-cuisine.jpg" alt="" style="object-position:50% 50%;" /></div>
-    </div>
-    <div id="c4" class="shot stack clip g-cream" data-start="5" data-duration="3" data-track-index="0" style="z-index:4;">
+    <div id="c4" class="shot stack clip g-cream" data-start="4.5" data-duration="3.5" data-track-index="0" style="z-index:3;">
       <div class="head" id="c4-head">
         <div class="kicker" id="c4-kicker">Chef Sam vient &agrave; vous</div>
-        <div class="word" id="c4-word">Votre chef <em>priv&eacute;.</em></div>
+        <div class="word" id="c4-word"><div class="lnw"><div class="ln" id="c4-ln0">Votre chef</div></div><div class="lnw"><div class="ln" id="c4-ln1"><em>priv&eacute;.</em></div></div></div>
         <div class="rule" id="c4-rule"></div>
       </div>
       <div class="bands">
         <div class="band" id="c4-b0" style="top:600px;height:376px;">
-          <div class="bimg" id="c4-b0-img"><img src="assets/photos/chefsam_portrait-bandeau.jpg" alt="" style="object-position:50% 50%;" /></div>
+          <div class="bmask" id="c4-b0-mask"><div class="bimg" id="c4-b0-img"><img src="assets/photos/chefsam_portrait-bandeau.jpg" alt="" style="object-position:50% 50%;" /></div></div>
         </div>
-        <div class="band" id="c4-b1" style="top:986px;height:376px;">
-          <div class="bimg" id="c4-b1-img"><img src="assets/photos/chefsam_dressage.jpg" alt="" style="object-position:50% 45%;" /></div>
-        </div>
+        <div class="band" id="c4-b1" style="top:986px;height:376px;"></div>
         <div class="band" id="c4-b2" style="top:1372px;height:376px;">
-          <div class="bimg" id="c4-b2-img"><img src="assets/photos/chefsam_tartes.jpg" alt="" style="object-position:50% 50%;" /></div>
+          <div class="bmask" id="c4-b2-mask"><div class="bimg" id="c4-b2-img"><img src="assets/photos/chefsam_tartes.jpg" alt="" style="object-position:50% 50%;" /></div></div>
         </div>
       </div>
     </div>
+    <div class="vband" id="c4-vb1" style="top:986px;height:376px;z-index:3;">
+      <div class="bmask" id="c4-vb1-mask"><div class="bimg" id="c4-vb1-img"><video id="c4-vb1-media" class="clip" src="assets/video/dressage.mp4" muted preload="auto" data-start="4.5" data-duration="3.5" data-media-start="0.8" data-hf-media-start-basis="local" data-track-index="2" style="object-position:50% 45%;"></video></div></div>
+    </div>
     
-    <div class="veil" id="cuisine-veil"></div>
+    
   </div>
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#c1-inner", { xPercent: 20, filter: "blur(16px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0);
-      tl.fromTo("#c1-inner", { scale: 1.12 }, { scale: 1.04, duration: 2, ease: "none" }, 0);
-      tl.fromTo("#c2-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.5, ease: "expo.out" }, 2);
-      tl.fromTo("#c3-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.5, ease: "expo.out" }, 3.5);
-      tl.fromTo("#c4-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 5.05);
-      tl.fromTo("#c4-word", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 5.14);
-      tl.fromTo("#c4-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 5.3);
-      tl.fromTo("#c4-b0", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 5.1);
-      tl.fromTo("#c4-b0-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
-      tl.fromTo("#c4-b1", { xPercent: 9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 5.239999999999999);
-      tl.fromTo("#c4-b1-img", { xPercent: 2.4, scale: 1.06 }, { xPercent: -2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
-      tl.fromTo("#c4-b2", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 5.38);
-      tl.fromTo("#c4-b2-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 5);
-      tl.fromTo("#cuisine-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 7.9);
+      tl.fromTo("#c1-inner", { scale: 1.12 }, { scale: 1.05, duration: 3.4, ease: "power3.out" }, 0);
+      tl.fromTo("#c2-inner", { yPercent: -2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 2.5, ease: "power2.out" }, 2.5);
+      tl.fromTo("#c2-m", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 2.5);
+      tl.fromTo("#c2-inner", { y: -52 }, { y: 0, duration: 1.15, ease: "power3.out" }, 2.5);
+      tl.fromTo("#c4", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 4.5);
+      tl.fromTo("#c4-vb1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 4.5);
+      tl.fromTo("#c4-kicker", { opacity: 0, scaleX: 1.08, transformOrigin: "left center" }, { opacity: 1, scaleX: 1, duration: 0.9, ease: "power3.out" }, 4.6);
+      tl.fromTo("#c4-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 4.72);
+      tl.fromTo("#c4-ln1", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 4.859999999999999);
+      tl.fromTo("#c4-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 5.05);
+      tl.fromTo("#c4-b0-mask", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 4.68);
+      tl.fromTo("#c4-b0-img", { x: -34, scale: 1.05, }, { x: 0, scale: 1.05, duration: 1.15, ease: "power3.out" }, 4.68);
+      tl.fromTo("#c4-vb1-mask", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 4.88);
+      tl.fromTo("#c4-vb1-img", { x: 34, }, { x: 0, duration: 1.15, ease: "power3.out" }, 4.88);
+      tl.fromTo("#c4-b2-mask", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 5.08);
+      tl.fromTo("#c4-b2-img", { x: -34, scale: 1.05, }, { x: 0, scale: 1.05, duration: 1.15, ease: "power3.out" }, 5.08);
       
       window.__timelines["cuisine"] = tl;
     })();

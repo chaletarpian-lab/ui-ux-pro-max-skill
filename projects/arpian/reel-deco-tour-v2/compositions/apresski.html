@@ -34,21 +34,30 @@
 
     
       #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
-      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
       .inner { position: absolute; inset: -7%; }
       .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
+        background: var(--saffron); z-index: 40; opacity: 0; }
       .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
-      /* --- scènes "stack" : gros titre + bandeaux pleine largeur --- */
+      /* --- scènes "stack" : titre motion design + bandeaux pleine largeur --- */
       .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
       .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
         letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
-      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.06; }
       .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .stack .ln { will-change: transform; }
       .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
-      .stack .bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; }
-      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; }
-      .stack .band .bimg { position: absolute; inset: -6% 0; }
-      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .stack .bands { position: absolute; inset: 0; z-index: 5; }
+      .stack .band { position: absolute; left: 0; right: 0; }
+      .bmask { position: absolute; inset: 0; overflow: hidden; }
+      .bimg { position: absolute; inset: -6% 0; }
+      .bimg img { width: 100%; height: 100%; object-fit: cover; }
+      .bimg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vband { position: absolute; left: 0; right: 0; }
       .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
       .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
       .g-cream .kicker { color: var(--saffron-deep); }
@@ -57,29 +66,30 @@
   </style>
   <div id="root" data-composition-id="apresski" data-width="1080" data-height="1920">
     
-    <div id="a1" class="shot stack clip g-navy" data-start="0" data-duration="3" data-track-index="0" style="z-index:1;">
+    <div id="a1" class="shot stack clip g-navy" data-start="0" data-duration="4.4" data-track-index="0" style="z-index:1;">
       <div class="head" id="a1-head">
         <div class="kicker" id="a1-kicker">Sauna &middot; bain nordique</div>
-        <div class="word" id="a1-word">L'apr&egrave;s-<em>ski.</em></div>
+        <div class="word" id="a1-word"><div class="lnw"><div class="ln" id="a1-ln0">L'apr&egrave;s-<em>ski.</em></div></div></div>
         <div class="rule" id="a1-rule"></div>
       </div>
       <div class="bands">
         <div class="band" id="a1-b0" style="top:600px;height:376px;">
-          <div class="bimg" id="a1-b0-img"><img src="assets/photos/home-sauna-bain-hiver.jpg" alt="" style="object-position:50% 55%;" /></div>
+          <div class="bmask" id="a1-b0-mask"><div class="bimg" id="a1-b0-img"><img src="assets/photos/home-sauna-bain-hiver.jpg" alt="" style="object-position:50% 55%;" /></div></div>
         </div>
-        <div class="band" id="a1-b1" style="top:986px;height:376px;">
-          <div class="bimg" id="a1-b1-img"><img src="assets/photos/upload_sauna-couple-neige.jpg" alt="" style="object-position:50% 52%;" /></div>
-        </div>
+        <div class="band" id="a1-b1" style="top:986px;height:376px;"></div>
         <div class="band" id="a1-b2" style="top:1372px;height:376px;">
-          <div class="bimg" id="a1-b2-img"><img src="assets/photos/home-bain-nordique.jpg" alt="" style="object-position:50% 45%;" /></div>
+          <div class="bmask" id="a1-b2-mask"><div class="bimg" id="a1-b2-img"><img src="assets/photos/home-bain-nordique.jpg" alt="" style="object-position:50% 45%;" /></div></div>
         </div>
       </div>
     </div>
-    <div id="a2" class="shot clip" data-start="3" data-duration="1.5" data-track-index="0" style="z-index:2;">
-      <div class="inner" id="a2-inner" style="transform-origin:50% 50%;"><img src="assets/photos/bien-etre_bain-nordique-feu.jpg" alt="" style="object-position:50% 45%;" /></div>
+    <div class="vband" id="a1-vb1" style="top:986px;height:376px;z-index:1;">
+      <div class="bmask" id="a1-vb1-mask"><div class="bimg" id="a1-vb1-img"><video id="a1-vb1-media" class="clip" src="assets/video/sauna-couple.mp4" muted preload="auto" data-start="0" data-duration="4.4" data-media-start="0.6" data-hf-media-start-basis="local" data-track-index="2" style="object-position:50% 45%;"></video></div></div>
     </div>
-    <div id="a3" class="shot clip" data-start="4.5" data-duration="1.5" data-track-index="0" style="z-index:3;">
-      <div class="inner" id="a3-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_neon-family-room.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="a2" class="shot" style="z-index:2;">
+      <div class="mwrap" id="a2-m">
+        <div class="inner" id="a2-inner"><video id="a2-media" class="clip" src="assets/video/bain-feu.mp4" muted preload="auto" data-start="3.5" data-duration="2.5" data-media-start="1.0" data-hf-media-start-basis="local" data-track-index="2" style="object-position:50% 45%;"></video></div>
+      </div>
+      <div class="edge" id="a2-edge"></div>
     </div>
     
     <div class="veil" id="apresski-veil"></div>
@@ -87,18 +97,20 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#a1-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 0.05);
-      tl.fromTo("#a1-word", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.14);
-      tl.fromTo("#a1-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.3);
-      tl.fromTo("#a1-b0", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.1);
-      tl.fromTo("#a1-b0-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 0);
-      tl.fromTo("#a1-b1", { xPercent: 9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.24000000000000002);
-      tl.fromTo("#a1-b1-img", { xPercent: 2.4, scale: 1.06 }, { xPercent: -2.4, scale: 1.06, duration: 3, ease: "none" }, 0);
-      tl.fromTo("#a1-b2", { xPercent: -9, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.38);
-      tl.fromTo("#a1-b2-img", { xPercent: -2.4, scale: 1.06 }, { xPercent: 2.4, scale: 1.06, duration: 3, ease: "none" }, 0);
-      tl.fromTo("#a2-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.5, ease: "expo.out" }, 3);
-      tl.fromTo("#a3-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.5, ease: "expo.out" }, 4.5);
-      tl.fromTo("#apresski-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 5.9);
+      tl.fromTo("#a1-kicker", { opacity: 0, scaleX: 1.08, transformOrigin: "left center" }, { opacity: 1, scaleX: 1, duration: 0.9, ease: "power3.out" }, 0.1);
+      tl.fromTo("#a1-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: "power4.out" }, 0.22);
+      tl.fromTo("#a1-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0.55);
+      tl.fromTo("#a1-b0-mask", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 0.18);
+      tl.fromTo("#a1-b0-img", { x: -34, scale: 1.05, }, { x: 0, scale: 1.05, duration: 1.15, ease: "power3.out" }, 0.18);
+      tl.fromTo("#a1-vb1-mask", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 0.38);
+      tl.fromTo("#a1-vb1-img", { x: 34, }, { x: 0, duration: 1.15, ease: "power3.out" }, 0.38);
+      tl.fromTo("#a1-b2-mask", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 0.5800000000000001);
+      tl.fromTo("#a1-b2-img", { x: -34, scale: 1.05, }, { x: 0, scale: 1.05, duration: 1.15, ease: "power3.out" }, 0.5800000000000001);
+      tl.fromTo("#a2-m", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 3.5);
+      tl.fromTo("#a2-inner", { x: -46 }, { x: 0, duration: 1.15, ease: "power3.out" }, 3.5);
+      tl.fromTo("#a2-edge", { x: -10, opacity: 1 }, { x: 1084, duration: 0.9, ease: "power3.inOut" }, 3.5);
+      tl.to("#a2-edge", { opacity: 0, duration: 0.12, ease: "none" }, 4.340000000000001);
+      tl.fromTo("#apresski-veil", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, 5.6);
       
       window.__timelines["apresski"] = tl;
     })();

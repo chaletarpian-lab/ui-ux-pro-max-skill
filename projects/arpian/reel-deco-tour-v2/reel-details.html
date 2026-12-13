@@ -41,33 +41,48 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
       #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
-      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
       .inner { position: absolute; inset: -7%; }
       .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
+        background: var(--saffron); z-index: 40; opacity: 0; }
+      .stack { background: var(--navy); }
       .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
       .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
         letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
-      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; color: var(--cream); }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.06; color: var(--cream); }
       .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .stack .ln { will-change: transform; }
       .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
       .stack .idx { position: absolute; top: 254px; right: 132px; z-index: 11;
         font-family: "DM Serif Display", serif; font-style: italic; font-size: 124px; color: var(--saffron); opacity: 0.92; }
-      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; z-index: 5; }
-      .stack .band .bimg { position: absolute; inset: -6% 0; }
-      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .stack .band { position: absolute; left: 0; right: 0; z-index: 5; }
+      .bmask { position: absolute; inset: 0; overflow: hidden; }
+      .bimg { position: absolute; inset: -6% 0; }
+      .bimg img { width: 100%; height: 100%; object-fit: cover; }
+      .bimg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vband { position: absolute; left: 0; right: 0; }
       .scrim { position: absolute; inset: 0; z-index: 5;
         background: linear-gradient(180deg, rgba(14,28,45,0.62) 0%, rgba(14,28,45,0.30) 26%, rgba(14,28,45,0.04) 52%, rgba(14,28,45,0.45) 100%); }
       .copy { position: absolute; left: 120px; right: 192px; bottom: 1140px; z-index: 10; text-align: center; }
       .copy .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.32em;
         text-transform: uppercase; color: var(--sand); margin-bottom: 30px; }
-      .copy .title { font-family: "DM Serif Display", serif; font-size: 92px; line-height: 1.1; color: var(--cream); }
+      .copy .title { font-family: "DM Serif Display", serif; font-size: 92px; line-height: 1.12; color: var(--cream); }
       .copy .title em { font-style: italic; color: var(--saffron); }
+      .copy .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .copy .ln { will-change: transform; }
       .outro-wrap { position: absolute; left: 120px; right: 192px; top: 0; height: 1360px; z-index: 5;
         display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .outro-rule { width: 72px; height: 3px; background: var(--saffron); margin-bottom: 48px; }
       .outro-logo { height: 110px; margin-bottom: 52px; opacity: 0.96; }
       .outro-stars { color: var(--saffron); font-size: 28px; letter-spacing: 0.42em; margin-bottom: 44px; white-space: nowrap; }
-      .outro-title { font-family: "DM Serif Display", serif; font-size: 80px; line-height: 1.12; color: var(--cream); }
+      .outro-title { font-family: "DM Serif Display", serif; font-size: 80px; line-height: 1.14; color: var(--cream); }
       .outro-title .accent { font-style: italic; color: var(--saffron); font-size: 100px; }
+      .outro-title .lnw { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .outro-title .ln { will-change: transform; }
       .outro-cta { margin-top: 56px; display: inline-block; background: var(--saffron); color: var(--navy);
         font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase;
         padding: 28px 54px; border-radius: 999px; }
@@ -80,42 +95,46 @@
   <body>
     <div id="root" data-composition-id="reel-details" data-start="0" data-duration="16.5" data-width="1080" data-height="1920">
 
-    <div id="mb" class="shot clip" data-start="0" data-duration="2.5" data-track-index="0" style="z-index:1;">
-      <div class="inner" id="mb-inner"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 60%;" /></div>
+    <div id="mb" class="shot clip" data-start="0" data-duration="3.68" data-track-index="0" style="z-index:1;">
+      <div class="mwrap"><div class="inner" id="mb-inner"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 60%;" /></div></div>
       <div class="scrim"></div>
       <div class="copy" id="mb-copy">
         <div class="kicker" id="mb-kicker">Mati&egrave;res &amp; d&eacute;tails</div>
-        <div class="title" id="mb-title">Ici, chaque objet<br><em>a d&eacute;j&agrave; v&eacute;cu.</em></div>
+        <div class="title" id="mb-title"><div class="lnw"><div class="ln" id="mb-ln0">Ici, chaque objet</div></div><div class="lnw"><div class="ln" id="mb-ln1"><em>a d&eacute;j&agrave; v&eacute;cu.</em></div></div></div>
       </div>
     </div>
-    <div id="m1" class="shot clip" data-start="2.5" data-duration="1.25" data-track-index="0" style="z-index:2;">
-      <div class="inner" id="m1-inner"><img src="assets/photos/photos-ambiance_moulins-cafe-cuisine.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m1" class="shot clip" data-start="3" data-duration="1.95" data-track-index="0" style="z-index:2;">
+      <div class="mwrap" id="m1-m"><div class="inner" id="m1-inner"><img src="assets/photos/photos-ambiance_moulins-cafe-cuisine.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      
     </div>
-    <div id="m2" class="shot clip" data-start="3.75" data-duration="1.25" data-track-index="0" style="z-index:3;">
-      <div class="inner" id="m2-inner"><img src="assets/photos/photos-ambiance_cerf-bronze-detail.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m2" class="shot clip" data-start="4.5" data-duration="2.18" data-track-index="0" style="z-index:3;">
+      <div class="mwrap" id="m2-m"><div class="inner" id="m2-inner"><img src="assets/photos/photos-ambiance_cerf-bronze-detail.jpg" alt="" style="object-position:50% 45%;" /></div></div>
+      
     </div>
-    <div id="m3" class="shot clip" data-start="5.0" data-duration="1.25" data-track-index="0" style="z-index:4;">
-      <div class="inner" id="m3-inner"><img src="assets/photos/photos-ambiance_chamois-cheminee.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m3" class="shot clip" data-start="6" data-duration="1.95" data-track-index="0" style="z-index:4;">
+      <div class="mwrap" id="m3-m"><div class="inner" id="m3-inner"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      <div class="edge" id="m3-edge"></div>
     </div>
-    <div id="m4" class="shot clip" data-start="6.25" data-duration="1.25" data-track-index="0" style="z-index:5;">
-      <div class="inner" id="m4-inner"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m4" class="shot clip" data-start="7.5" data-duration="2.18" data-track-index="0" style="z-index:5;">
+      <div class="mwrap" id="m4-m"><div class="inner" id="m4-inner"><img src="assets/photos/photos-ambiance_lampe-noire-chambre.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      
     </div>
-    <div id="m5" class="shot clip" data-start="7.5" data-duration="1.25" data-track-index="0" style="z-index:6;">
-      <div class="inner" id="m5-inner"><img src="assets/photos/photos-ambiance_lampe-noire-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m5" class="shot clip" data-start="9" data-duration="1.95" data-track-index="0" style="z-index:6;">
+      <div class="mwrap" id="m5-m"><div class="inner" id="m5-inner"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      <div class="edge" id="m5-edge"></div>
     </div>
-    <div id="m6" class="shot clip" data-start="8.75" data-duration="1.25" data-track-index="0" style="z-index:7;">
-      <div class="inner" id="m6-inner"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div>
+    <div id="m6" class="shot clip" data-start="10.5" data-duration="1.5" data-track-index="0" style="z-index:7;">
+      <div class="mwrap" id="m6-m"><div class="inner" id="m6-inner"><img src="assets/photos/photos-extra_genepi-maison-m.jpg" alt="" style="object-position:50% 50%;" /></div></div>
+      
     </div>
-    <div id="m7" class="shot clip" data-start="10.0" data-duration="1.25" data-track-index="0" style="z-index:8;">
-      <div class="inner" id="m7-inner"><img src="assets/photos/photos-ambiance_photos-coqs.jpg" alt="" style="object-position:50% 50%;" /></div>
-    </div>
-    <div id="m8" class="shot clip" data-start="11.25" data-duration="1.25" data-track-index="0" style="z-index:9;">
-      <div class="inner" id="m8-inner"><img src="assets/photos/photos-extra_genepi-maison-m.jpg" alt="" style="object-position:50% 50%;" /></div>
-    </div>
-    <div class="outro-wrap clip" id="outro-wrap" data-start="12.5" data-duration="4" data-track-index="0" style="z-index:50;">
+    <div class="outro-wrap clip" id="outro-wrap" data-start="12" data-duration="4.5" data-track-index="0" style="z-index:50;">
+      <div class="outro-rule" id="outro-rule"></div>
       <img class="outro-logo" id="outro-logo" src="assets/brand/arpian-logo-blanc.png" alt="Arpian" />
       <div class="outro-stars" id="outro-stars">&#10022;&nbsp;&#10022;&nbsp;&#10022;&nbsp;&#10022;&nbsp;&#10022;</div>
-      <div class="outro-title" id="outro-title">Une tribu. Un chalet.<br><span class="accent">Arpian.</span></div>
+      <div class="outro-title" id="outro-title">
+        <div class="lnw"><div class="ln" id="outro-ln0">Une tribu. Un chalet.</div></div>
+        <div class="lnw"><div class="ln accent" id="outro-ln1">Arpian.</div></div>
+      </div>
       <div class="outro-cta" id="outro-cta">R&eacute;servez vos dates</div>
       <div class="outro-url" id="outro-url">ARPIAN&#8209;VALMOREL.COM</div>
     </div>
@@ -124,23 +143,37 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-            tl.fromTo("#mb-inner", { scale: 1.04 }, { scale: 1.12, duration: 2.5, ease: "none" }, 0);
-      tl.fromTo("#mb-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.06);
-      tl.fromTo("#mb-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.16);
-      tl.fromTo("#mb-copy", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.in" }, 2.16);
-      tl.fromTo("#m1-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 2.5);
-      tl.fromTo("#m2-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 3.75);
-      tl.fromTo("#m3-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 5.0);
-      tl.fromTo("#m4-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 6.25);
-      tl.fromTo("#m5-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 7.5);
-      tl.fromTo("#m6-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 8.75);
-      tl.fromTo("#m7-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 10.0);
-      tl.fromTo("#m8-inner", { scale: 1.17 }, { scale: 1.045, duration: 1.25, ease: "expo.out" }, 11.25);
-      tl.fromTo("#outro-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.96, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 12.58);
-      tl.fromTo("#outro-stars", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 12.75);
-      tl.fromTo("#outro-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 12.9);
-      tl.fromTo("#outro-cta", { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 13.25);
-      tl.fromTo("#outro-url", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 13.55);
+            tl.fromTo("#mb-inner", { scale: 1.085 }, { scale: 1.025, duration: 3.68, ease: "power1.out" }, 0);
+      tl.fromTo("#mb-kicker", { opacity: 0, scaleX: 1.08, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.9, ease: "power3.out" }, 0.2);
+      tl.fromTo("#mb-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.42);
+      tl.fromTo("#mb-ln1", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.58);
+      tl.fromTo("#mb-copy", { opacity: 1 }, { opacity: 0, duration: 0.38, ease: "power2.in" }, 3.2600000000000002);
+      tl.fromTo("#m1-inner", { scale: 1.10 }, { scale: 1.035, duration: 1.95, ease: "power2.out" }, 3);
+      tl.fromTo("#m1-m", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.88, ease: "power3.inOut" }, 3);
+      tl.fromTo("#m1-inner", { y: 52 }, { y: 0, duration: 1.13, ease: "power3.out" }, 3);
+      tl.fromTo("#m2-inner", { yPercent: 2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 2.18, ease: "power2.out" }, 4.5);
+      tl.fromTo("#m2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 4.5);
+      tl.fromTo("#m3-inner", { yPercent: -2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 1.95, ease: "power2.out" }, 6);
+      tl.fromTo("#m3-m", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.88, ease: "power3.inOut" }, 6);
+      tl.fromTo("#m3-inner", { x: -46 }, { x: 0, duration: 1.13, ease: "power3.out" }, 6);
+      tl.fromTo("#m3-edge", { x: -10, opacity: 1 }, { x: 1084, duration: 0.88, ease: "power3.inOut" }, 6);
+      tl.to("#m3-edge", { opacity: 0, duration: 0.12, ease: "none" }, 6.82);
+      tl.fromTo("#m4-inner", { yPercent: -2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 2.18, ease: "power2.out" }, 7.5);
+      tl.fromTo("#m4", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 7.5);
+      tl.fromTo("#m5-inner", { xPercent: -2.2, scale: 1.075 }, { xPercent: 0, scale: 1.075, duration: 1.95, ease: "power2.out" }, 9);
+      tl.fromTo("#m5-m", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.88, ease: "power3.inOut" }, 9);
+      tl.fromTo("#m5-inner", { x: 46 }, { x: 0, duration: 1.13, ease: "power3.out" }, 9);
+      tl.fromTo("#m5-edge", { x: 1084, opacity: 1 }, { x: -10, duration: 0.88, ease: "power3.inOut" }, 9);
+      tl.to("#m5-edge", { opacity: 0, duration: 0.12, ease: "none" }, 9.82);
+      tl.fromTo("#m6-inner", { scale: 1.10 }, { scale: 1.035, duration: 1.5, ease: "power2.out" }, 10.5);
+      tl.fromTo("#m6", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 10.5);
+      tl.fromTo("#outro-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 12.12);
+      tl.fromTo("#outro-logo", { opacity: 0, scale: 1.06, filter: "blur(6px)" }, { opacity: 0.96, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 12.28);
+      tl.fromTo("#outro-stars", { opacity: 0, scaleX: 1.14, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "power3.out" }, 12.65);
+      tl.fromTo("#outro-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 12.9);
+      tl.fromTo("#outro-ln1", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 13.05);
+      tl.fromTo("#outro-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.5);
+      tl.fromTo("#outro-url", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 13.8);
       window.__timelines["reel-details"] = tl;
       tl.seek(0);
     </script>

@@ -34,21 +34,30 @@
 
     
       #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
-      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .shot { position: absolute; inset: 0; }
+      .mwrap { position: absolute; inset: 0; overflow: hidden; }
       .inner { position: absolute; inset: -7%; }
       .inner img { width: 100%; height: 100%; object-fit: cover; }
+      .inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
+        background: var(--saffron); z-index: 40; opacity: 0; }
       .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
-      /* --- scènes "stack" : gros titre + bandeaux pleine largeur --- */
+      /* --- scènes "stack" : titre motion design + bandeaux pleine largeur --- */
       .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
       .stack .kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
         letter-spacing: 0.30em; text-transform: uppercase; color: var(--saffron); margin-bottom: 22px; }
-      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.04; }
+      .stack .word { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.06; }
       .stack .word em { font-style: italic; color: var(--saffron); }
+      .stack .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .stack .ln { will-change: transform; }
       .stack .rule { width: 72px; height: 3px; background: var(--saffron); margin-top: 30px; }
-      .stack .bands { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; }
-      .stack .band { position: absolute; left: 0; right: 0; overflow: hidden; }
-      .stack .band .bimg { position: absolute; inset: -6% 0; }
-      .stack .band img { width: 100%; height: 100%; object-fit: cover; }
+      .stack .bands { position: absolute; inset: 0; z-index: 5; }
+      .stack .band { position: absolute; left: 0; right: 0; }
+      .bmask { position: absolute; inset: 0; overflow: hidden; }
+      .bimg { position: absolute; inset: -6% 0; }
+      .bimg img { width: 100%; height: 100%; object-fit: cover; }
+      .bimg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vband { position: absolute; left: 0; right: 0; }
       .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
       .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
       .g-cream .kicker { color: var(--saffron-deep); }
@@ -59,38 +68,41 @@
       .intro-copy { position: absolute; left: 120px; right: 192px; bottom: 1140px; z-index: 10; text-align: center; }
       .intro-kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.32em;
         text-transform: uppercase; color: var(--sand); margin-bottom: 30px; }
-      .intro-title { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.1; color: var(--cream); }
+      .intro-title { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 92px; line-height: 1.12; color: var(--cream); }
       .intro-title .accent { font-style: italic; color: var(--saffron); }
-      .intro-title .w { display: inline-block; white-space: pre; }
+      .intro-title .lnw { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .intro-title .ln { will-change: transform; }
 
   </style>
   <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
     
     <div id="intro-bg" class="shot clip" data-start="0" data-duration="3.5" data-track-index="0" style="z-index:1;">
-      <div class="inner" id="intro-bg-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_banquette-vue-traineau.jpg" alt="" style="object-position:50% 14%;" /></div>
+      <div class="mwrap" id="intro-bg-m">
+        <div class="inner" id="intro-bg-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_banquette-vue-traineau.jpg" alt="" style="object-position:50% 14%;" /></div>
+      </div>
+      
     </div>
     
     <div class="intro-scrim"></div>
     <div class="intro-copy clip" id="intro-copy" data-start="0" data-duration="3.5" data-track-index="1" style="z-index:10;">
       <div class="intro-kicker" id="intro-kicker">Valmorel &middot; Savoie</div>
       <div class="intro-title" id="intro-title">
-        <span class="w">Le&nbsp;</span><span class="w">tour&nbsp;</span><span class="w">d&eacute;co&nbsp;</span><span class="w">du</span><br>
-        <span class="w accent">Chalet&nbsp;</span><span class="w accent">Arpian.</span>
+        <div class="lnw"><div class="ln" id="intro-ln0">Le tour d&eacute;co du</div></div>
+        <div class="lnw"><div class="ln accent" id="intro-ln1">Chalet Arpian.</div></div>
       </div>
     </div>
 
-    <div class="veil" id="intro-veil"></div>
+    
   </div>
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#intro-bg-inner", { scale: 1.04 }, { scale: 1.12, duration: 3.5, ease: "none" }, 0);
-      tl.fromTo("#intro-veil", { opacity: 0 }, { opacity: 0.45, duration: 0.1, ease: "none" }, 3.4);
+      tl.fromTo("#intro-bg-inner", { scale: 1.085 }, { scale: 1.025, duration: 3.5, ease: "power1.out" }, 0);
       
-      tl.fromTo("#intro-kicker", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.06);
-      tl.fromTo("#intro-title .w", { opacity: 0, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.07 }, 0.14);
-      tl.fromTo("#intro-copy > *", { y: 0 }, { y: -26, duration: 0.34, ease: "power3.in", stagger: 0.02 }, 3.12);
-      tl.fromTo("#intro-copy", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.16);
+      tl.fromTo("#intro-kicker", { opacity: 0, scaleX: 1.08, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.9, ease: "power3.out" }, 0.2);
+      tl.fromTo("#intro-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.42);
+      tl.fromTo("#intro-ln1", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 0.58);
+      tl.fromTo("#intro-copy", { opacity: 1 }, { opacity: 0, duration: 0.38, ease: "power2.in" }, 3.1);
 
       window.__timelines["intro"] = tl;
     })();
