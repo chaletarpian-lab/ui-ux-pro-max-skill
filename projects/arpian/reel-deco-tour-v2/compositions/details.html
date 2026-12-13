@@ -38,9 +38,6 @@
       .mwrap { position: absolute; inset: 0; overflow: hidden; }
       .inner { position: absolute; inset: -7%; }
       .inner img { width: 100%; height: 100%; object-fit: cover; }
-      .inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .edge { position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
-        background: var(--saffron); z-index: 40; opacity: 0; }
       .veil { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; z-index: 60; }
       /* --- scènes "stack" : titre motion design + bandeaux pleine largeur --- */
       .stack .head { position: absolute; left: 120px; right: 132px; top: 300px; z-index: 10; }
@@ -56,8 +53,6 @@
       .bmask { position: absolute; inset: 0; overflow: hidden; }
       .bimg { position: absolute; inset: -6% 0; }
       .bimg img { width: 100%; height: 100%; object-fit: cover; }
-      .bimg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .vband { position: absolute; left: 0; right: 0; }
       .g-navy { background: var(--navy); } .g-navy .word { color: var(--cream); }
       .g-cream { background: var(--cream-deep); } .g-cream .word { color: var(--navy); }
       .g-cream .kicker { color: var(--saffron-deep); }
@@ -66,29 +61,25 @@
   </style>
   <div id="root" data-composition-id="details" data-width="1080" data-height="1920">
     
-    <div id="d1" class="shot clip" data-start="0" data-duration="2.68" data-track-index="0" style="z-index:1;">
+    <div id="d1" class="shot clip" data-start="0" data-duration="2" data-track-index="0" style="z-index:1;">
       <div class="mwrap" id="d1-m">
-        <div class="inner" id="d1-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 55%;" /></div>
+        <div class="inner" id="d1-inner"><img src="assets/photos/photos-ambiance_echiquier-traineau.jpg" alt="" style="object-position:50% 55%;" /></div>
       </div>
-      
     </div>
     <div id="d2" class="shot clip" data-start="2" data-duration="1.95" data-track-index="0" style="z-index:2;">
       <div class="mwrap" id="d2-m">
-        <div class="inner" id="d2-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_chamois-cheminee.jpg" alt="" style="object-position:50% 40%;" /></div>
+        <div class="inner" id="d2-inner"><img src="assets/photos/photos-ambiance_chamois-cheminee.jpg" alt="" style="object-position:50% 40%;" /></div>
       </div>
-      
     </div>
-    <div id="d3" class="shot clip" data-start="3.5" data-duration="1.95" data-track-index="0" style="z-index:3;">
+    <div id="d3" class="shot clip" data-start="3.5" data-duration="2.05" data-track-index="0" style="z-index:3;">
       <div class="mwrap" id="d3-m">
-        <div class="inner" id="d3-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
+        <div class="inner" id="d3-inner"><img src="assets/photos/photos-ambiance_couloir-porsche-chambre.jpg" alt="" style="object-position:50% 50%;" /></div>
       </div>
-      
     </div>
     <div id="d4" class="shot clip" data-start="5" data-duration="1.5" data-track-index="0" style="z-index:4;">
       <div class="mwrap" id="d4-m">
-        <div class="inner" id="d4-inner" style="transform-origin:50% 50%;"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div>
+        <div class="inner" id="d4-inner"><img src="assets/photos/photos-ambiance_vasques-pierre-detail.jpg" alt="" style="object-position:50% 50%;" /></div>
       </div>
-      
     </div>
     
     
@@ -96,14 +87,14 @@
   <script>
     (() => {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#d1-inner", { scale: 1.12 }, { scale: 1.05, duration: 2.68, ease: "power3.out" }, 0);
-      tl.fromTo("#d2-inner", { scale: 1.10 }, { scale: 1.035, duration: 1.95, ease: "power2.out" }, 2);
-      tl.fromTo("#d2-m", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.88, ease: "power3.inOut" }, 2);
-      tl.fromTo("#d2-inner", { y: 52 }, { y: 0, duration: 1.13, ease: "power3.out" }, 2);
-      tl.fromTo("#d3-inner", { yPercent: 2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 1.95, ease: "power2.out" }, 3.5);
+      tl.fromTo("#d1-inner", { xPercent: 5.5, scale: 1.3 }, { xPercent: -5.5, scale: 1.3, duration: 2, ease: "sine.inOut" }, 0);
+      tl.fromTo("#d2-inner", { xPercent: 5.5, scale: 1.3 }, { xPercent: -5.5, scale: 1.3, duration: 1.95, ease: "sine.inOut" }, 2);
+      tl.fromTo("#d3-inner", { xPercent: 4.5, yPercent: 3, scale: 1.28 }, { xPercent: -4.5, yPercent: -3, scale: 1.28, duration: 2.05, ease: "sine.inOut" }, 3.5);
       tl.fromTo("#d3", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 3.5);
-      tl.fromTo("#d4-inner", { yPercent: -2.4, scale: 1.08 }, { yPercent: 0, scale: 1.08, duration: 1.5, ease: "power2.out" }, 5);
-      tl.fromTo("#d4", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 5);
+      tl.fromTo("#d4-inner", { yPercent: 4.5, scale: 1.28 }, { yPercent: -4.5, scale: 1.28, duration: 1.5, ease: "sine.inOut" }, 5);
+      tl.fromTo("#d4", { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut" }, 5);
+      tl.fromTo("#d4-inner", { y: -150 }, { y: 0, duration: 0.7000000000000001, ease: "power3.out" }, 5);
+      tl.to("#d3", { yPercent: -24, duration: 0.55, ease: "power3.inOut" }, 5);
       
       window.__timelines["details"] = tl;
     })();
