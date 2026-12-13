@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --navy: #0E1C2D; --ink-soft: #2B394C; --stone: #5D6878;
+        --sand: #DCE0E6; --cream: #FFFFFF; --cream-deep: #F4F5F7;
+        --saffron: #BD9F66; --saffron-deep: #8F7138;
+      }
+      @font-face {
+        font-family: 'DM Serif Display';
+        font-style: italic; font-weight: 400; font-display: swap;
+        src: url(assets/fonts/dmserifdisplay-400i.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'DM Serif Display';
+        font-style: normal; font-weight: 400; font-display: swap;
+        src: url(assets/fonts/dmserifdisplay-400.woff2) format('woff2');
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+      .shot { position: absolute; inset: 0; overflow: hidden; }
+      .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      .cap { position: absolute; left: 120px; right: 120px; bottom: 430px; z-index: 30;
+        display: flex; justify-content: center; pointer-events: none; }
+      .cap span { display: inline-block; background: rgba(14,28,45,0.58); color: var(--cream-deep);
+        font-family: Inter, sans-serif; font-weight: 600; font-size: 42px; line-height: 1.35;
+        padding: 20px 34px; border-radius: 20px; text-align: center; }
+      .cap span em { font-style: normal; color: var(--saffron); }
+
+      .outro { background: var(--navy); }
+      .outro-wrap { position: absolute; left: 120px; right: 120px; top: 0; height: 1680px; z-index: 5;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .outro-kicker { font-family: Inter, sans-serif; font-weight: 600; font-size: 28px;
+        letter-spacing: 0.32em; text-transform: uppercase; color: var(--sand); margin-bottom: 46px; }
+      .outro-rule { width: 72px; height: 3px; background: var(--saffron); margin-bottom: 48px; }
+      .outro-logo { height: 110px; margin-bottom: 52px; opacity: 0.96; }
+      .outro-title { font-family: "DM Serif Display", serif; font-size: 80px; line-height: 1.14; color: var(--cream); }
+      .outro-title .accent { font-style: italic; color: var(--saffron); font-size: 100px; }
+      .outro-title .lnw { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .outro-title .ln { will-change: transform; }
+      .outro-cta { margin-top: 56px; display: inline-block; background: var(--saffron); color: var(--navy);
+        font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase;
+        padding: 28px 54px; border-radius: 999px; }
+      .outro-url { margin-top: 40px; font-family: Inter, sans-serif; font-weight: 600; font-size: 27px;
+        letter-spacing: 0.26em; color: var(--sand); opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="reel-ugc-chambres" data-start="0" data-duration="26.0" data-width="1080" data-height="1920">
+
+      <div id="v1" class="shot clip" data-start="0" data-duration="7.0" data-track-index="0" style="z-index:1;">
+        <video src="assets/video/ugc/s3-u10b-hook-chambre.mp4" data-start="0" data-duration="7.0"
+          data-media-start="1.0" data-has-audio="true" preload="auto" style="transform:scale(1.485);"></video>
+      </div>
+
+      <div id="v2" class="shot clip" data-start="7.0" data-duration="5.5" data-track-index="0" style="z-index:2;">
+        <video src="assets/video/ugc/s3-u11-couloir.mp4" data-start="7.0" data-duration="5.5"
+          data-media-start="0.4" muted preload="auto"></video>
+      </div>
+
+      <div id="v3" class="shot clip" data-start="12.5" data-duration="4.2" data-track-index="0" style="z-index:3;">
+        <video src="assets/video/ugc/s3-u12-sdb.mp4" data-start="12.5" data-duration="4.2"
+          data-media-start="0.2" muted preload="auto" style="transform:scale(1.352);"></video>
+      </div>
+
+      <div id="v4" class="shot clip" data-start="16.7" data-duration="5.0" data-track-index="0" style="z-index:4;">
+        <video src="assets/video/ugc/s3-u13-baignoire.mp4" data-start="16.7" data-duration="5.0"
+          data-media-start="3.0" muted preload="auto" style="transform:scale(1.352);"></video>
+      </div>
+
+      <div id="cap1" class="cap clip" data-start="7.4" data-duration="4.9" data-track-index="1" style="z-index:30;">
+        <span>Dix chambres r&eacute;parties sur l&rsquo;&eacute;tage</span>
+      </div>
+      <div id="cap2" class="cap clip" data-start="12.9" data-duration="3.6" data-track-index="1" style="z-index:30;">
+        <span>Dix salles de bain &mdash; <em>z&eacute;ro file d&rsquo;attente</em></span>
+      </div>
+      <div id="cap3" class="cap clip" data-start="17.1" data-duration="4.2" data-track-index="1" style="z-index:30;">
+        <span>Et m&ecirc;me une baignoire <em>face aux montagnes</em></span>
+      </div>
+
+      <div id="outro" class="shot outro clip" data-start="21.7" data-duration="4.3" data-track-index="0" style="z-index:40;">
+        <div class="outro-wrap">
+          <div class="outro-kicker" id="outro-kicker">Chalet Arpian &middot; Valmorel</div>
+          <div class="outro-rule" id="outro-rule"></div>
+          <img class="outro-logo" id="outro-logo" src="assets/brand/arpian-logo-blanc.png" alt="Arpian" />
+          <div class="outro-title" id="outro-title">
+            <div class="lnw"><div class="ln" id="outro-ln0">Une tribu. Un chalet.</div></div>
+            <div class="lnw"><div class="ln accent" id="outro-ln1">Arpian.</div></div>
+          </div>
+          <div class="outro-cta" id="outro-cta">R&eacute;servez vos dates</div>
+          <div class="outro-url" id="outro-url">ARPIAN&#8209;VALMOREL.COM &middot; @CHALETARPIAN</div>
+        </div>
+      </div>
+
+      <audio id="music" src="assets/audio/warm-winter.mp3" data-start="6.6" data-duration="19.4"
+        data-media-start="130.835" data-volume="0.85" data-fade-in="0.9" data-fade-out="1.4" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#v2", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 7.0);
+      tl.fromTo("#v3", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 12.5);
+      tl.fromTo("#v4", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 16.7);
+
+      tl.fromTo("#cap1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.4);
+      tl.to("#cap1", { opacity: 0, y: -14, duration: 0.35, ease: "power2.in" }, 11.9);
+      tl.fromTo("#cap2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12.9);
+      tl.to("#cap2", { opacity: 0, y: -14, duration: 0.35, ease: "power2.in" }, 16.1);
+      tl.fromTo("#cap3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 17.1);
+      tl.to("#cap3", { opacity: 0, y: -14, duration: 0.35, ease: "power2.in" }, 20.8);
+
+      tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 21.7);
+      tl.fromTo("#outro-kicker", { opacity: 0, scaleX: 1.08, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "power3.out" }, 21.85);
+      tl.fromTo("#outro-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 22.0);
+      tl.fromTo("#outro-logo", { opacity: 0, scale: 1.06, filter: "blur(6px)" }, { opacity: 0.96, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 22.12);
+      tl.fromTo("#outro-ln0", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 22.45);
+      tl.fromTo("#outro-ln1", { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: "power4.out" }, 22.6);
+      tl.fromTo("#outro-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 23.05);
+      tl.fromTo("#outro-url", { opacity: 0, scaleX: 1.1, transformOrigin: "center center" }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 23.35);
+
+      window.__timelines["reel-ugc-chambres"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
